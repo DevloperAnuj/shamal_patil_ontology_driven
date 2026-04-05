@@ -42,6 +42,9 @@ desktop.ini
 # ── Temporary ontology copy (created at runtime) ─────────────────────────────
 /tmp/diabetes_onto/
 
+# ── Claude Code local config ─────────────────────────────────────────────────
+.claude/
+
 # ── Environment / secrets ─────────────────────────────────────────────────────
 .env
 .env.*
