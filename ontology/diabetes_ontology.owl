@@ -1,0 +1,165 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://www.semanticweb.org/diabetes#"
+     xml:base="http://www.semanticweb.org/diabetes"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:swrl="http://www.w3.org/2003/11/swrl#"
+     xmlns:swrlb="http://www.w3.org/2003/11/swrlb#">
+
+    <!-- Ontology declaration -->
+    <owl:Ontology rdf:about="http://www.semanticweb.org/diabetes"/>
+
+    <!-- ===================== CLASSES ===================== -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/diabetes#Patient">
+        <rdfs:label>Patient</rdfs:label>
+        <rdfs:comment>A person under diabetes risk assessment or treatment.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://www.semanticweb.org/diabetes#LabResult">
+        <rdfs:label>LabResult</rdfs:label>
+        <rdfs:comment>A clinical laboratory result associated with a patient.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://www.semanticweb.org/diabetes#RiskFactor">
+        <rdfs:label>RiskFactor</rdfs:label>
+        <rdfs:comment>A factor that contributes to diabetes risk.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://www.semanticweb.org/diabetes#HighRisk">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/diabetes#RiskFactor"/>
+        <rdfs:label>HighRisk</rdfs:label>
+        <rdfs:comment>A risk factor classification indicating high diabetes risk (HbA1c &gt; 7.0 and age &gt; 50).</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://www.semanticweb.org/diabetes#ObesityRisk">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/diabetes#RiskFactor"/>
+        <rdfs:label>ObesityRisk</rdfs:label>
+        <rdfs:comment>Risk classification for patients with BMI &gt; 40.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://www.semanticweb.org/diabetes#ModerateRisk">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/diabetes#RiskFactor"/>
+        <rdfs:label>ModerateRisk</rdfs:label>
+        <rdfs:comment>Risk classification for patients with HbA1c between 6.5 and 7.0.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://www.semanticweb.org/diabetes#Treatment">
+        <rdfs:label>Treatment</rdfs:label>
+        <rdfs:comment>A treatment or intervention for diabetes management.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://www.semanticweb.org/diabetes#Symptom">
+        <rdfs:label>Symptom</rdfs:label>
+        <rdfs:comment>A clinical symptom associated with diabetes.</rdfs:comment>
+    </owl:Class>
+
+    <!-- ===================== OBJECT PROPERTIES ===================== -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/diabetes#has_lab_result">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/diabetes#Patient"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/diabetes#LabResult"/>
+        <rdfs:label>has_lab_result</rdfs:label>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/diabetes#treated_by">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/diabetes#Patient"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/diabetes#Treatment"/>
+        <rdfs:label>treated_by</rdfs:label>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/diabetes#has_symptom">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/diabetes#Patient"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/diabetes#Symptom"/>
+        <rdfs:label>has_symptom</rdfs:label>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/diabetes#classified_as">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/diabetes#Patient"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/diabetes#RiskFactor"/>
+        <rdfs:label>classified_as</rdfs:label>
+    </owl:ObjectProperty>
+
+    <!-- ===================== DATA PROPERTIES ===================== -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/diabetes#has_hba1c">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/diabetes#Patient"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+        <rdfs:label>has_hba1c</rdfs:label>
+        <rdfs:comment>HbA1c percentage value for a patient.</rdfs:comment>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/diabetes#has_glucose_value">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/diabetes#Patient"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+        <rdfs:label>has_glucose_value</rdfs:label>
+        <rdfs:comment>Fasting glucose level in mg/dL.</rdfs:comment>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/diabetes#has_bmi">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/diabetes#Patient"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+        <rdfs:label>has_bmi</rdfs:label>
+        <rdfs:comment>Body Mass Index of the patient.</rdfs:comment>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/diabetes#has_age">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/diabetes#Patient"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <rdfs:label>has_age</rdfs:label>
+    </owl:DatatypeProperty>
+
+    <!-- ===================== INDIVIDUALS ===================== -->
+
+    <!-- Risk Factor Individuals -->
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/diabetes#RiskFactor_HighHbA1c">
+        <rdf:type rdf:resource="http://www.semanticweb.org/diabetes#HighRisk"/>
+        <rdfs:label>HighHbA1c</rdfs:label>
+        <rdfs:comment>HbA1c greater than 7.0 combined with age over 50.</rdfs:comment>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/diabetes#RiskFactor_Obesity">
+        <rdf:type rdf:resource="http://www.semanticweb.org/diabetes#ObesityRisk"/>
+        <rdfs:label>ObesityRisk</rdfs:label>
+        <rdfs:comment>BMI greater than 40 indicates obesity-driven risk.</rdfs:comment>
+    </owl:NamedIndividual>
+
+    <!-- Treatment Individuals -->
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/diabetes#Treatment_Metformin">
+        <rdf:type rdf:resource="http://www.semanticweb.org/diabetes#Treatment"/>
+        <rdfs:label>Metformin</rdfs:label>
+        <rdfs:comment>First-line oral medication for type 2 diabetes.</rdfs:comment>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/diabetes#Treatment_Insulin">
+        <rdf:type rdf:resource="http://www.semanticweb.org/diabetes#Treatment"/>
+        <rdfs:label>Insulin Therapy</rdfs:label>
+        <rdfs:comment>Injectable insulin therapy for advanced or uncontrolled diabetes.</rdfs:comment>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/diabetes#Treatment_LifestyleModification">
+        <rdf:type rdf:resource="http://www.semanticweb.org/diabetes#Treatment"/>
+        <rdfs:label>Lifestyle Modification</rdfs:label>
+        <rdfs:comment>Diet, exercise and weight management as primary intervention.</rdfs:comment>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/diabetes#Treatment_GLP1Agonist">
+        <rdf:type rdf:resource="http://www.semanticweb.org/diabetes#Treatment"/>
+        <rdfs:label>GLP-1 Receptor Agonist</rdfs:label>
+        <rdfs:comment>Injectables such as semaglutide for high-risk obese patients.</rdfs:comment>
+    </owl:NamedIndividual>
+
+    <!-- Symptom Individuals -->
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/diabetes#Symptom_Polyuria">
+        <rdf:type rdf:resource="http://www.semanticweb.org/diabetes#Symptom"/>
+        <rdfs:label>Polyuria</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/diabetes#Symptom_Polydipsia">
+        <rdf:type rdf:resource="http://www.semanticweb.org/diabetes#Symptom"/>
+        <rdfs:label>Polydipsia</rdfs:label>
+    </owl:NamedIndividual>
+
+</rdf:RDF>
